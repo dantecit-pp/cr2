@@ -1,0 +1,209 @@
+/* Estilos generales del cuerpo */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5; /* Un color de fondo suave para la página */
+    color: #333;
+}
+
+/* Estilos para el encabezado de navegación (header-container) */
+.header-container {
+    background-color: #555555; /* Color de fondo del encabezado */
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.nav-container {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-button {
+    background-color: #A38B7E;
+    color: #F0EAD6;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.nav-button:hover {
+    background-color: #8C766B;
+}
+
+/* --- */
+
+/* Estilos para el formulario de pedido */
+.order-form-section {
+    background-color: #555555;
+    width: 90%;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    color: #F0EAD6;
+    text-align: center;
+}
+
+.order-form-section .section-title {
+    background-color: #A38B7E;
+    color: #F0EAD6;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 1.5em;
+    font-weight: bold;
+    width: fit-content;
+    margin: -30px auto 20px;
+}
+
+.order-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.order-form label {
+    font-weight: bold;
+    text-align: left;
+    margin-bottom: 5px;
+}
+
+.order-form input[type="text"],
+.order-form input[type="tel"],
+.order-form input[type="email"],
+.order-form select {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #E6E6E6;
+    color: #333;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+
+/* Estilos para los selectores de sabor dinámicos */
+#sabores-selector-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.sabor-item {
+    background-color: #E6E6E6;
+    border-radius: 30px;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sabor-select {
+    flex-grow: 1;
+    background-color: transparent;
+    border: none;
+    font-size: 1.1em;
+    color: #333;
+    appearance: none;
+    padding-right: 20px;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.quantity-button {
+    background-color: #F0EAD6;
+    border: 2px solid #555555;
+    border-radius: 5px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-weight: bold;
+    color: #555555;
+    font-size: 1.2em;
+    padding: 0;
+}
+
+.quantity-button:hover {
+    background-color: #dcd0b1;
+}
+
+.quantity-display {
+    width: 30px;
+    text-align: center;
+    border: 1px solid #555555;
+    border-radius: 5px;
+    background-color: #fff;
+    padding: 5px 0;
+    font-weight: bold;
+    color: #333;
+}
+
+.order-form .branch-button {
+    background-color: #A38B7E;
+    color: #F0EAD6;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.order-form .branch-button:hover {
+    background-color: #8C766B;
+}
+
+/* ... otros estilos ... */
+
+/* Estilos para el encabezado de navegación (header-container) */
+.header-container {
+    background-color: #555555;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Permite que los elementos se envuelvan en pantallas pequeñas */
+}
+
+.logo-slogan-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-grow: 1; /* Ocupa el espacio disponible */
+    min-width: 300px; /* Asegura que no se comprima demasiado */
+}
+
+.slogan-text {
+    color: #D2C4B0; /* Amarillo dorado vibrante */
+    font-family: 'Georgia', serif; /* Fuente elegante */
+    font-style: italic;
+    margin: 0;
+    font-size: 1.5em; /* Tamaño de fuente más grande */
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6); /* Sombra más definida */
+    letter-spacing: 0.5px;
+}
+
+.logo-container .logo {
+    height: 60px; /* Logo ligeramente más grande */
+}
+
+/* ... otros estilos ... */

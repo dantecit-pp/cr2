@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CR Helados</title>
+    <link rel="stylesheet" href="stilo.css">
+</head>
+<body>
+    <header class="header-container">
+        <div class="logo-container">
+            <img src="logo.png" alt="Logo de CR Helados" class="logo">
+        </div>
+        <div class="slogan-container">
+            <p class="slogan-main">Artesanales por tradición, inolvidables por su sabor</p>
+        </div>
+        <nav class="nav-container">
+            <button class="nav-button">ofertas</button>
+            <button class="nav-button">inicio</button>
+            <button class="nav-button" onclick="window.location.href='https://www.google.com/maps/search/?api=1&query=heladerias+cr+en+buenos+aires'">sucursales</button>
+            <button class="nav-button" onclick="window.location.href='carrito.html'">carrito</button>
+            <button class="nav-button" onclick="window.location.href='iniciar_pedido.php'">iniciar pedido</button>
+        </nav>
+    </header>
+
+    <img src="oferta2.png" alt="Oferta especial de helados" class="hero-image">
+
+    <main class="main-content-container">
+        <div class="destacados-section">
+            <h2 class="section-title">sabores destacados</h2>
+            <div class="flavors-grid">
+                <div class="flavor-card"></div>
+                <div class="flavor-card"></div>
+                <div class="flavor-card"></div>
+                <div class="flavor-card"></div>
+                <div class="flavor-card"></div>
+                <div class="view-all-flavors">
+                    <span class="view-all-text">ver todos los sabores</span>
+                </div>
+            </div>
+        </div>
+
+       
+
+        <div class="branch-search-section">
+            <button class="branch-button" id="find-branch-btn">
+                buscar sucursal cercana
+                <span class="pin">📌</span>
+            </button>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('find-branch-btn').addEventListener('click', function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    const url = `https://www.google.com/maps/search/?api=1&query=heladerias+cr+en+buenos+aires`;
+                    window.open(url, '_blank');
+                }, function(error) {
+                    let errorMessage = "No se pudo obtener tu ubicación. ";
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMessage += "Por favor, permite el acceso a tu ubicación para usar esta función.";
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMessage += "La información de tu ubicación no está disponible en este momento.";
+                            break;
+                        case error.TIMEOUT:
+                            errorMessage += "Se agotó el tiempo de espera para obtener tu ubicación.";
+                            break;
+                        case error.UNKNOWN_ERROR:
+                            errorMessage += "Ocurrió un error desconocido.";
+                            break;
+                    }
+                    alert(errorMessage);
+                });
+            } else {
+                alert("La geolocalización no es compatible con tu navegador.");
+            }
+        });
+    </script>
+</body>
+</html>

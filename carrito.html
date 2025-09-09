@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras | CR Helados</title>
+    <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+    <header class="header-container">
+         <div class="logo-slogan-container">
+            <div class="logo-container">
+                <img src="logo.png" alt="Logo de CR Helados" class="logo">
+            </div>
+            <p class="slogan-text">Artesanales por tradición, inolvidables por su sabor</p>
+        </div>
+        <nav class="nav-container">
+            <button class="nav-button" onclick="window.location.href='index.html'">inicio</button>
+            <button class="nav-button" onclick="window.location.href='ofertas.html'">ofertas</button>
+            <button class="nav-button" onclick="window.location.href='https://www.google.com/maps/search/?api=1&query=heladerias+cr+en+buenos+aires'">sucursales</button>
+            <button class="nav-button" onclick="window.location.href='carrito.html'">carrito</button>
+        </nav>
+    </header>
+
+    <div class="order-form-section">
+        <h2 class="section-title">Carrito:</h2>
+        <div id="cart-items-container"></div>
+        <div class="cart-actions">
+            <button id="confirm-order-btn" class="branch-button">Confirmar Pedido</button>
+            <button id="clear-cart-btn" class="branch-button">Vaciar Carrito</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const confirmOrderBtn = document.getElementById('confirm-order-btn');
+            const clearCartBtn = document.getElementById('clear-cart-btn');
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            function displayCart() {
+                cartItemsContainer.innerHTML = '';
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p>Tu carrito está vacío.</p>';
+                    confirmOrderBtn.style.display = 'none';
+                    clearCartBtn.style.display = 'none';
+                    return;
+                }
+
+                cart.forEach((item, index) => {
+                    const itemElement = document.createElement('div');
+                    itemElement.classList.add('cart-item');
+                    
+                    let saboresHtml = item.sabores.map(sabor => `<li>${sabor}</li>`).join('');
+
+                    itemElement.innerHTML = `
+                        <h4>Pedido #${index + 1}</h4>
+                        <p><strong>Nombre:</strong> ${item.nombre}</p>
+                        <p><strong>Cantidad:</strong> ${item.cantidad}</p>
+                        <p><strong>Sabores:</strong></p>
+                        <ul>${saboresHtml}</ul>
+                        <p><strong>Método de pago:</strong> ${item.metodo_pago}</p>
+                        <p><strong>Teléfono:</strong> ${item.telefono}</p>
+                        <p><strong>Tipo de entrega:</strong> ${item.tipo_entrega}</p>
+                        ${item.direccion ? `<p><strong>Dirección:</strong> ${item.direccion}</p>` : ''}
+                    `;
+                    cartItemsContainer.appendChild(itemElement);
+                });
+            }
+
+            confirmOrderBtn.addEventListener('click', function() {
+                // Enviar el carrito al servidor
+                fetch('procesar_pedido.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ cart: cart }),
+                })
+                .then(response => response.text())
+                .then(data => {
+                    alert('¡Pedido realizado con éxito!');
+                    localStorage.removeItem('cart'); // Limpiar el carrito
+                    window.location.href = 'index.html'; // Redirigir al inicio
+                })
+                .catch((error) => {
+                    console.error('Error:', error);
+                    alert('Hubo un error al procesar tu pedido.');
+                });
+            });
+
+            clearCartBtn.addEventListener('click', function() {
+                if (confirm('¿Estás seguro de que quieres vaciar el carrito?')) {
+                    localStorage.removeItem('cart');
+                    displayCart(); // Actualizar la vista del carrito
+                }
+            });
+
+            displayCart();
+        });
+    </script>
+</body>
+</html>
